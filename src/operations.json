@@ -1,0 +1,549 @@
+[
+  {
+    "command": "access invite",
+    "summary": "Get the page invitation link",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/invite",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/wiki_api_v2_private_frontend_invites_views_get_invite_view"
+  },
+  {
+    "command": "access enable-invite",
+    "summary": "Enable access by invitation link",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/invite",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/wiki_api_v2_private_frontend_invites_views_activate_invite_view",
+    "body": ["role"],
+    "write": true
+  },
+  {
+    "command": "access delete-invite",
+    "summary": "Delete the page invitation link",
+    "method": "DELETE",
+    "path": "/v1/pages/{idx}/invite",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/wiki_api_v2_private_frontend_invites_views_delete_page_invite_view",
+    "write": true
+  },
+  {
+    "command": "access disable-invite",
+    "summary": "Disable access by invitation link",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/invite/disable",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/wiki_api_v2_private_frontend_invites_views_disable_page_invite_view",
+    "write": true
+  },
+  {
+    "command": "access grant",
+    "summary": "Grant a user or group access",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/access",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/pagesaccess__create_page_access",
+    "body": ["role", "group", "inheritance", "user"],
+    "required_body": ["role"],
+    "write": true
+  },
+  {
+    "command": "access clear",
+    "summary": "Remove all explicit page access entries",
+    "method": "DELETE",
+    "path": "/v1/pages/{idx}/access",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/pagesaccess__delete_page_accesses",
+    "query": ["prevent_selflock"],
+    "write": true
+  },
+  {
+    "command": "access update",
+    "summary": "Change a page access entry",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/access/{access_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/pagesaccess__update_page_access",
+    "query": ["prevent_selflock"],
+    "body": ["inheritance", "role"],
+    "write": true
+  },
+  {
+    "command": "access revoke",
+    "summary": "Remove one page access entry",
+    "method": "DELETE",
+    "path": "/v1/pages/{idx}/access/{access_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages_access/pagesaccess__delete_page_access",
+    "query": ["prevent_selflock"],
+    "write": true
+  },
+  {
+    "command": "search",
+    "summary": "Search Wiki content",
+    "method": "POST",
+    "path": "/v1/search",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/search/search__search",
+    "body": ["query", "cursor", "filters", "highlight", "limit", "order_by"],
+    "required_body": ["query"]
+  },
+  {
+    "command": "pages get",
+    "summary": "Read a page by slug",
+    "method": "GET",
+    "path": "/v1/pages",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__get_page_details",
+    "query": ["slug", "fields", "raise_on_redirect", "revision_id"],
+    "required_query": ["slug"]
+  },
+  {
+    "command": "pages create",
+    "summary": "Create a page",
+    "method": "POST",
+    "path": "/v1/pages",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__create_page",
+    "query": ["fields", "is_silent"],
+    "body": ["slug", "title", "access_policy", "content"],
+    "required_body": ["slug", "title"],
+    "write": true
+  },
+  {
+    "command": "pages get-by-id",
+    "summary": "Read a page by numeric ID",
+    "method": "GET",
+    "path": "/v1/pages/{idx}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__get_page_details_by_id",
+    "query": ["fields", "raise_on_redirect", "revision_id"]
+  },
+  {
+    "command": "pages update",
+    "summary": "Edit page content or properties",
+    "method": "POST",
+    "path": "/v1/pages/{idx}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__update_page_details",
+    "query": ["allow_merge", "fields", "is_silent"],
+    "body": ["access_policy", "actuality", "content", "owner", "redirect", "revision", "title"],
+    "write": true
+  },
+  {
+    "command": "pages delete",
+    "summary": "Delete a page, optionally with its descendants",
+    "method": "DELETE",
+    "path": "/v1/pages/{idx}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__delete_page",
+    "query": ["recursive"],
+    "write": true
+  },
+  {
+    "command": "pages clone",
+    "summary": "Start a page copy",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/clone",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__clone_page",
+    "body": ["target", "subscribe_me", "title"],
+    "required_body": ["target"],
+    "write": true
+  },
+  {
+    "command": "pages grids",
+    "summary": "List grids embedded in a page",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/grids",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__page_grids",
+    "query": ["cursor", "order_by", "order_direction", "page_size"]
+  },
+  {
+    "command": "pages append",
+    "summary": "Insert content at a location, section or anchor",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/append-content",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__append_content",
+    "query": ["fields", "is_silent"],
+    "body": ["content", "anchor", "body", "revision", "section"],
+    "required_body": ["content"],
+    "write": true
+  },
+  {
+    "command": "pages descendants-by-id",
+    "summary": "List descendants by page ID",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/descendants",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__descendants_by_id",
+    "query": ["actuality", "cursor", "include_self", "page_size", "show_all"]
+  },
+  {
+    "command": "pages descendants",
+    "summary": "List descendants by page slug",
+    "method": "GET",
+    "path": "/v1/pages/descendants",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/pages__descendants_by_slug",
+    "query": ["slug", "actuality", "cursor", "include_self", "page_size", "show_all"],
+    "required_query": ["slug"]
+  },
+  {
+    "command": "pages move",
+    "summary": "Move pages and their descendants",
+    "method": "POST",
+    "path": "/v1/pages/move",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/wiki_api_b2b_v1_pages_move_view_move_view",
+    "query": ["dry_run"],
+    "body": ["operations", "copy_inherited_access"],
+    "required_body": ["operations"],
+    "write": true
+  },
+  {
+    "command": "pages revisions",
+    "summary": "List page revisions",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/revisions",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/wiki_api_b2b_v1_pages_revisions_view_revisions_view",
+    "query": ["cursor", "ids", "page_size"]
+  },
+  {
+    "command": "pages backlinks",
+    "summary": "List links pointing to a page",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/backlinks",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pages/wiki_api_b2b_v1_pages_backlinks_view_backlinks_view",
+    "query": ["cursor", "for_cluster", "page_size", "show_all"]
+  },
+  {
+    "command": "attachments download-by-url",
+    "summary": "Download an attachment by its Wiki path",
+    "method": "GET",
+    "path": "/v1/pages/attachments/download_by_url",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/pagesattachments__download_by_filename_slug_pair",
+    "query": ["url", "download"],
+    "required_query": ["url"],
+    "download": true
+  },
+  {
+    "command": "attachments list",
+    "summary": "List files on a page",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/attachments",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/pagesattachments__attachments",
+    "query": ["cursor", "order_by", "order_direction", "page_size"]
+  },
+  {
+    "command": "attachments attach",
+    "summary": "Attach completed uploads to a page",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/attachments",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/pagesattachments__attach_file",
+    "body": ["upload_sessions"],
+    "required_body": ["upload_sessions"],
+    "write": true
+  },
+  {
+    "command": "attachments download",
+    "summary": "Download a file by ID",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/attachments/{file_id}/download",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/pagesattachments__download_by_file_id",
+    "download": true
+  },
+  {
+    "command": "attachments get",
+    "summary": "Read file metadata",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/attachments/{file_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/wiki_api_v2_public_pages_attachments_views_attachment_view"
+  },
+  {
+    "command": "attachments delete",
+    "summary": "Remove an attachment",
+    "method": "DELETE",
+    "path": "/v1/pages/{idx}/attachments/{file_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/pagesattachments__delete_attach",
+    "write": true
+  },
+  {
+    "command": "attachments preview",
+    "summary": "Save a preview of an attachment",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/attachments/{file_id}/preview",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/attachments/wiki_api_v2_public_pages_attachments_views_preview_by_file_id_view",
+    "download": true
+  },
+  {
+    "command": "resources list",
+    "summary": "List attachments and grids on a page",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/resources",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/pagesresources/pagesresources__resources",
+    "query": ["cursor", "order_by", "order_direction", "page_size", "q", "types"]
+  },
+  {
+    "command": "comments list",
+    "summary": "List page comments",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/comments",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/comments/pagescomments__comments",
+    "query": ["cursor", "order_by", "order_direction", "page_size", "status_filter"]
+  },
+  {
+    "command": "comments create",
+    "summary": "Post a comment or reply",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/comments",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/comments/pagescomments__create_comment",
+    "body": ["body", "inline_text", "parent_id", "thread_id"],
+    "required_body": ["body"],
+    "write": true
+  },
+  {
+    "command": "comments thread",
+    "summary": "Read a comment thread",
+    "method": "GET",
+    "path": "/v1/pages/{idx}/comments/{comment_id}/thread",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/comments/pagescomments__thread_comments",
+    "query": ["cursor", "page_size"]
+  },
+  {
+    "command": "comments update",
+    "summary": "Edit a comment",
+    "method": "POST",
+    "path": "/v1/pages/{idx}/comments/{comment_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/comments/wiki_api_v2_public_pages_comments_views_edit_comment_view",
+    "body": ["body"],
+    "required_body": ["body"],
+    "write": true
+  },
+  {
+    "command": "comments delete",
+    "summary": "Delete a comment",
+    "method": "DELETE",
+    "path": "/v1/pages/{idx}/comments/{comment_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/comments/pagescomments__delete_comment",
+    "write": true
+  },
+  {
+    "command": "grids create",
+    "summary": "Create a grid on a page",
+    "method": "POST",
+    "path": "/v1/grids",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__create_grid",
+    "body": ["page", "title"],
+    "required_body": ["page", "title"],
+    "write": true
+  },
+  {
+    "command": "grids get",
+    "summary": "Read a grid with optional filters",
+    "method": "GET",
+    "path": "/v1/grids/{idx}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__get_grid",
+    "query": ["fields", "filter", "only_cols", "only_rows", "revision", "sort"]
+  },
+  {
+    "command": "grids update",
+    "summary": "Change grid properties",
+    "method": "POST",
+    "path": "/v1/grids/{idx}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__update_grid",
+    "body": ["default_sort", "revision", "title"],
+    "write": true
+  },
+  {
+    "command": "grids delete",
+    "summary": "Delete a grid",
+    "method": "DELETE",
+    "path": "/v1/grids/{idx}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__delete_grid",
+    "write": true
+  },
+  {
+    "command": "grids add-rows",
+    "summary": "Insert rows",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/rows",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__add_rows",
+    "body": ["rows", "after_row_id", "position", "revision"],
+    "required_body": ["rows"],
+    "write": true
+  },
+  {
+    "command": "grids remove-rows",
+    "summary": "Delete rows by ID",
+    "method": "DELETE",
+    "path": "/v1/grids/{idx}/rows",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__remove_rows",
+    "body": ["row_ids", "revision"],
+    "required_body": ["row_ids"],
+    "write": true
+  },
+  {
+    "command": "grids add-columns",
+    "summary": "Insert columns",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/columns",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__add_columns",
+    "body": ["columns", "position", "revision"],
+    "required_body": ["columns"],
+    "write": true
+  },
+  {
+    "command": "grids remove-columns",
+    "summary": "Delete columns by slug",
+    "method": "DELETE",
+    "path": "/v1/grids/{idx}/columns",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__remove_columns",
+    "body": ["column_slugs", "revision"],
+    "required_body": ["column_slugs"],
+    "write": true
+  },
+  {
+    "command": "grids update-cells",
+    "summary": "Write cell values",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/cells",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__update_cells",
+    "body": ["cells", "revision"],
+    "required_body": ["cells"],
+    "write": true
+  },
+  {
+    "command": "grids move-rows",
+    "summary": "Reorder rows",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/rows/move",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__move_rows",
+    "body": ["row_id", "after_row_id", "position", "revision", "rows_count"],
+    "required_body": ["row_id"],
+    "write": true
+  },
+  {
+    "command": "grids move-columns",
+    "summary": "Reorder columns",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/columns/move",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__move_columns",
+    "body": ["column_slug", "position", "columns_count", "revision"],
+    "required_body": ["column_slug", "position"],
+    "write": true
+  },
+  {
+    "command": "grids clone",
+    "summary": "Start a grid copy",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/clone",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/grids__clone_grid",
+    "body": ["target", "title", "with_data"],
+    "required_body": ["target"],
+    "write": true
+  },
+  {
+    "command": "grids suggest-column",
+    "summary": "Suggest or check a column slug",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/columns/suggest",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/wiki_api_v2_public_grids_suggest_view_suggest_column_view",
+    "body": ["slug", "title"]
+  },
+  {
+    "command": "grids update-column",
+    "summary": "Edit a column",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/column/{column_slug}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/wiki_api_v2_public_grids_views_update_column_view",
+    "body": ["color", "description", "format", "mark_rows", "multiple", "pinned", "required", "revision", "select_options", "ticket_field", "title", "width", "width_units"],
+    "write": true
+  },
+  {
+    "command": "grids update-row",
+    "summary": "Edit row properties",
+    "method": "POST",
+    "path": "/v1/grids/{idx}/rows/{row_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/grids/wiki_api_v2_public_grids_views_update_row_view",
+    "body": ["color", "pinned", "revision"],
+    "write": true
+  },
+  {
+    "command": "users me",
+    "summary": "Show the current Wiki user",
+    "method": "GET",
+    "path": "/v1/users/me",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/users/users__me"
+  },
+  {
+    "command": "uploads create",
+    "summary": "Start an upload session",
+    "method": "POST",
+    "path": "/v1/upload_sessions",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/upload_sessions/upload_sessions__create_upload_session",
+    "body": ["file_name", "file_size"],
+    "required_body": ["file_name", "file_size"],
+    "write": true
+  },
+  {
+    "command": "uploads abort-all",
+    "summary": "Abort all active uploads",
+    "method": "POST",
+    "path": "/v1/upload_sessions/abort_active_uploads",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/upload_sessions/upload_sessions__abort_all",
+    "write": true
+  },
+  {
+    "command": "uploads get",
+    "summary": "Inspect an upload session",
+    "method": "GET",
+    "path": "/v1/upload_sessions/{session_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/upload_sessions/upload_sessions__get_upload_session"
+  },
+  {
+    "command": "uploads part",
+    "summary": "Upload a binary part",
+    "method": "PUT",
+    "path": "/v1/upload_sessions/{session_id}/upload_part",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/upload_sessions/upload_sessions__upload_part",
+    "query": ["part_number"],
+    "required_query": ["part_number"],
+    "upload": true,
+    "write": true
+  },
+  {
+    "command": "uploads finish",
+    "summary": "Finalize an upload",
+    "method": "POST",
+    "path": "/v1/upload_sessions/{session_id}/finish",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/upload_sessions/upload_sessions__complete_multipart_upload",
+    "write": true
+  },
+  {
+    "command": "uploads abort",
+    "summary": "Abort an upload session",
+    "method": "POST",
+    "path": "/v1/upload_sessions/{session_id}/abort",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/upload_sessions/upload_sessions__abort_multipart_upload",
+    "write": true
+  },
+  {
+    "command": "operations clone",
+    "summary": "Check a page copy",
+    "method": "GET",
+    "path": "/v1/operations/clone/{task_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/operations/operations__get_clone_operation_status"
+  },
+  {
+    "command": "operations clone-grid",
+    "summary": "Check an embedded grid copy",
+    "method": "GET",
+    "path": "/v1/operations/clone_inline_grid/{task_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/operations/operations__get_clone_inline_grid_operation_status"
+  },
+  {
+    "command": "operations move",
+    "summary": "Check a page move",
+    "method": "GET",
+    "path": "/v1/operations/move/{task_id}",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/operations/wiki_async_operations_views_get_move_operation_status_view"
+  },
+  {
+    "command": "recovery restore",
+    "summary": "Restore a deleted page with its recovery token",
+    "method": "POST",
+    "path": "/v1/recovery_tokens/{idx}/recover",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/recovery_tokens/recovery_tokens__recover_page_by_token",
+    "write": true
+  },
+  {
+    "command": "spaces list",
+    "summary": "List Wiki spaces",
+    "method": "GET",
+    "path": "/v1/spaces",
+    "docs": "https://yandex.ru/support/wiki/ru/api-ref/spaces/wiki_api_b2b_v1_spaces_views_spaces_list_view",
+    "query": ["cursor", "is_personal", "page_size", "show_all", "slugs"]
+  }
+]
