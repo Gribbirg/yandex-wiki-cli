@@ -1,0 +1,113 @@
+name: Release dry run
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Preview a version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preview the next stable tag
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          tags = subprocess.check_output(["git", "tag", "--list", "v*"], text=True).splitlines()
+          stable = [tuple(map(int, tag[1:].split("."))) for tag in tags
+                    if re.fullmatch(r"v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", tag)]
+          base = max(stable, default=(0, 0, 0))
+          index = ["major", "minor", "patch"].index(os.environ["BUMP"])
+          version = list(base)
+          version[index] += 1
+          version[index + 1:] = [0] * (2 - index)
+          def tag(parts):
+              return "v" + ".".join(map(str, parts))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"### Dry run · {tag(base)} → {tag(version)}", file=summary)
+              print("The checkout is unchanged. No tags or releases were created.", file=summary)
+          PY
+
+  package:
+    needs: preview
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: macos-latest
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    env:
+      BIN: 'ywiki'
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: rustup target add "$TARGET"
+        shell: bash
+      - run: cargo test --locked --all-features
+      - run: cargo build --locked --release --target "$TARGET" --bin "$BIN"
+        shell: bash
+      - name: Stage archive contents
+        shell: bash
+        run: |
+          mkdir bundle dist
+          cp -R skills install.ps1 install.sh bundle/
+      - name: Check Windows installation and package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Copy-Item "target/$env:TARGET/release/$env:BIN.exe" bundle/
+          ./bundle/install.ps1 -InstallHome "$env:RUNNER_TEMP/install"
+          Compress-Archive -Path 'bundle/*' -DestinationPath "dist/$env:BIN-$env:TARGET.zip"
+      - name: Check Unix installation and package
+        if: runner.os != 'Windows'
+        run: |
+          install -m 755 "target/$TARGET/release/$BIN" "bundle/$BIN"
+          sh bundle/install.sh --install-home "$RUNNER_TEMP/install"
+          tar -czf "dist/$BIN-$TARGET.tar.gz" -C bundle "$BIN" skills install.ps1 install.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  checksums:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bundle-*
+          merge-multiple: true
+          path: dist
+      - name: Check all three archives
+        working-directory: dist
+        run: |
+          sha256sum *.tar.gz *.zip > SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 3
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SHA256SUMS
+          path: dist/SHA256SUMS
+          if-no-files-found: error

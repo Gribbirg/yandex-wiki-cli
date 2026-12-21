@@ -1,0 +1,14 @@
+# Local environment and editors
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Cargo
+/target/
+**/*.rs.bk
